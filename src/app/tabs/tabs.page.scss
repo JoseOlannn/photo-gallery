@@ -1,1 +1,147 @@
+// Tab bar con gradiente moderno
+ion-tab-bar {
+  --background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --border: none;
+  box-shadow: 0 -4px 20px rgba(102, 126, 234, 0.3);
+  height: 70px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
 
+// Botones de tabs
+ion-tab-button {
+  --color: rgba(255, 255, 255, 0.7);
+  --color-selected: white;
+  --ripple-color: rgba(255, 255, 255, 0.3);
+  
+  ion-icon {
+    font-size: 24px;
+    margin-bottom: 4px;
+    transition: all 0.3s ease;
+  }
+  
+  ion-label {
+    font-size: 12px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+  }
+}
+
+// Efecto cuando está seleccionado
+ion-tab-button.tab-selected {
+  ion-icon {
+    transform: translateY(-2px);
+    filter: drop-shadow(0 2px 4px rgba(255, 255, 255, 0.3));
+  }
+  
+  ion-label {
+    font-weight: 600;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  }
+}
+
+// Indicador de tab activo
+ion-tab-bar::part(tab-button) {
+  position: relative;
+  overflow: visible;
+}
+
+ion-tab-bar::part(tab-button-selected) {
+  &::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30px;
+    height: 3px;
+    background: white;
+    border-radius: 2px;
+    box-shadow: 0 2px 8px rgba(255, 255, 255, 0.5);
+  }
+}
+
+// Efecto hover suave
+@media (hover: hover) {
+  ion-tab-button:hover {
+    --color: rgba(255, 255, 255, 0.9);
+    
+    ion-icon {
+      transform: scale(1.1);
+    }
+  }
+}
+
+// Animación de transición suave
+ion-tab-button {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+// Responsive para tablets
+@media (min-width: 768px) {
+  ion-tab-bar {
+    height: 80px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  
+  ion-tab-button {
+    ion-icon {
+      font-size: 26px;
+    }
+    
+    ion-label {
+      font-size: 13px;
+    }
+  }
+}
+
+// Efecto de profundidad
+ion-tab-bar {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+// Borde superior sutil
+ion-tab-bar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(255, 255, 255, 0.3) 50%, 
+    transparent 100%);
+}
+
+// Mejora de accesibilidad - focus states
+ion-tab-button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+// Efecto de carga inicial
+ion-tab-bar {
+  animation: slideUp 0.5s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+// Estados activos mejorados
+ion-tab-button.tab-selected {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  margin: 0 4px;
+}

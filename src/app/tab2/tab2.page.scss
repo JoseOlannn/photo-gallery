@@ -1,0 +1,261 @@
+// Estilos para el header
+ion-toolbar {
+  --background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --color: white;
+  
+  ion-title {
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 0.5px;
+  }
+}
+
+// Fondo del contenido con gradiente sutil
+ion-content {
+  --background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  position: relative;
+}
+
+// Efecto de partículas en el fondo
+ion-content::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.2) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(120, 119, 198, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+// Grid de fotos mejorado
+ion-grid {
+  padding: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+ion-row {
+  margin: -6px;
+}
+
+ion-col {
+  padding: 6px;
+  animation: slideInUp 0.5s ease-out;
+}
+
+// Estilos para las imágenes con efecto glassmorphism
+ion-img {
+  width: 100%;
+  height: 160px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 
+    0 8px 25px rgba(0, 0, 0, 0.15),
+    0 2px 8px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  
+  &::part(image) {
+    border-radius: 16px;
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.4s ease;
+  }
+}
+
+// Efecto hover mejorado en las imágenes
+ion-col:hover ion-img {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 
+    0 15px 35px rgba(0, 0, 0, 0.2),
+    0 5px 15px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  
+  &::part(image) {
+    transform: scale(1.1);
+  }
+}
+
+// Indicador de que la imagen es clickeable
+ion-img {
+  cursor: pointer;
+  position: relative;
+  
+  &::after {
+    content: '👆';
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  
+  &:hover::after {
+    opacity: 1;
+  }
+}
+
+// Botón flotante mejorado con efecto neumórfico
+ion-fab-button {
+  --background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --background-activated: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+  --background-hover: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+  --box-shadow: 
+    0 8px 25px rgba(102, 126, 234, 0.4),
+    0 4px 12px rgba(102, 126, 234, 0.3);
+  --color: white;
+  transition: all 0.3s ease;
+  
+  ion-icon {
+    font-size: 26px;
+    transition: transform 0.3s ease;
+  }
+  
+  &:hover {
+    --box-shadow: 
+      0 12px 30px rgba(102, 126, 234, 0.5),
+      0 6px 18px rgba(102, 126, 234, 0.4);
+    transform: scale(1.1);
+    
+    ion-icon {
+      transform: rotate(90deg);
+    }
+  }
+}
+
+// Estado cuando no hay fotos - diseño mejorado
+ion-grid:empty::before {
+  content: "📷 No hay fotos en la galería";
+  display: block;
+  text-align: center;
+  color: #6c757d;
+  font-size: 18px;
+  font-weight: 500;
+  padding: 60px 20px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 20px;
+  margin: 40px 20px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+// Animaciones mejoradas
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Efecto de transición suave para toda la galería
+ion-grid {
+  animation: fadeIn 0.6s ease-out;
+}
+
+// Responsive mejorado
+@media (max-width: 576px) {
+  ion-grid {
+    padding: 12px;
+  }
+  
+  ion-img {
+    height: 140px;
+    border-radius: 14px;
+  }
+  
+  ion-row {
+    margin: -4px;
+  }
+  
+  ion-col {
+    padding: 4px;
+  }
+}
+
+@media (min-width: 768px) {
+  ion-img {
+    height: 200px;
+  }
+}
+
+@media (min-width: 992px) {
+  ion-grid {
+    padding: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  ion-img {
+    height: 220px;
+  }
+}
+
+// Efecto de carga mejorado
+ion-img:not([src]) {
+  background: linear-gradient(90deg, #e0e0e0 25%, #f0f0f0 50%, #e0e0e0 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+  
+  &::after {
+    display: none;
+  }
+}
+
+@keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+// Header collapse mejorado
+ion-header[collapse="condense"] ion-toolbar {
+  --background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(20px);
+  
+  ion-title {
+    color: #333;
+    font-weight: 700;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  }
+}
+
+// Efecto de brillo al hacer hover
+ion-img:hover {
+  filter: brightness(1.05);
+}

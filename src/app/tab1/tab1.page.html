@@ -1,7 +1,7 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-title>
-      Tab 1
+      Mis Datos
     </ion-title>
   </ion-toolbar>
 </ion-header>
@@ -9,9 +9,64 @@
 <ion-content [fullscreen]="true">
   <ion-header collapse="condense">
     <ion-toolbar>
-      <ion-title size="large">Tab 1</ion-title>
+      <ion-title size="large">Mis Datos</ion-title>
     </ion-toolbar>
   </ion-header>
 
-  <app-explore-container name="Tab 1 page"></app-explore-container>
+  <!-- Tarjeta principal de información -->
+  <div class="profile-container">
+    <div class="profile-card">
+      <!-- Avatar/Icono -->
+      <div class="avatar-container">
+        <div class="profile-avatar">
+          <ion-icon name="person-circle"></ion-icon>
+        </div>
+      </div>
+      
+      <!-- Información personal -->
+      <div class="info-section">
+        <h2 class="welcome-text">¡Hola! Soy</h2>
+        <h1 class="name">Jose Angel Olan de los Santos</h1>
+        
+        <div class="info-grid">
+          <div class="info-item">
+            <div class="info-icon">
+              <ion-icon name="school"></ion-icon>
+            </div>
+            <div class="info-content">
+              <span class="info-label">Maestro</span>
+              <span class="info-value">Elias Rodríguez Rodríguez</span>
+            </div>
+          </div>
+          
+          <div class="info-item">
+            <div class="info-icon">
+              <ion-icon name="library"></ion-icon>
+            </div>
+            <div class="info-content">
+              <span class="info-label">Grado y Grupo</span>
+              <span class="info-value">7 A</span>
+            </div>
+          </div>
+          
+          <div class="info-item">
+            <div class="info-icon">
+              <ion-icon name="book"></ion-icon>
+            </div>
+            <div class="info-content">
+              <span class="info-label">Materia</span>
+              <span class="info-value">Desarrollo de aplicaciones para dispositivos móviles</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Decoración -->
+      <div class="decoration">
+        <div class="circle circle-1"></div>
+        <div class="circle circle-2"></div>
+        <div class="circle circle-3"></div>
+      </div>
+    </div>
+  </div>
 </ion-content>

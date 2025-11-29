@@ -1,4 +1,7 @@
 import { Component } from '@angular/core';
+import type { UserPhoto } from '../services/photo.service';
+import { PhotoService } from '../services/photo.service';
+import { ActionSheetController } from '@ionic/angular';
 
 @Component({
   selector: 'app-tab2',
@@ -7,7 +10,42 @@ import { Component } from '@angular/core';
   standalone: false,
 })
 export class Tab2Page {
+  constructor(
+    public photoService: PhotoService, 
+    public actionSheetController: ActionSheetController
+  ) {}
+  
+  async ngOnInit() {
+    await this.photoService.loadSaved();
+  }
 
-  constructor() {}
+  addPhotoToGallery() {
+    this.photoService.addNewToGallery();
+  }
 
+  public async showActionSheet(photo: UserPhoto, position: number) {
+    const actionSheet = await this.actionSheetController.create({
+      header: 'Opciones de foto',
+      buttons: [
+        {
+          text: 'Eliminar',
+          role: 'destructive',
+          icon: 'trash',
+          handler: () => {
+            this.photoService.deletePhoto(photo, position);
+          },
+        },
+        {
+          text: 'Cancelar',
+          icon: 'close',
+          role: 'cancel',
+          handler: () => {
+            // Nothing to do, action sheet is automatically closed
+          },
+        },
+      ],
+    });
+    
+    await actionSheet.present();
+  }
 }
